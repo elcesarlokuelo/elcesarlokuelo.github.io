@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroPython Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .dropdown.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white">
+    <!-- Fondo desenfocado con parallax -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <img id="bg-image" src="/assets/micropython.png"
+            class="absolute top-0 left-0 w-full h-[200%] object-cover blur-sm scale-110">
+        <div class="absolute inset-0 bg-slate-950/40"></div>
+    </div>
+
+    <div class="flex">
+
+        <!-- SIDEBAR -->
+        <aside class="fixed left-0 top-0 h-screen w-72 bg-slate-900 border-r border-slate-800 p-6">
+
+            <a href="../index.html">
+                <h1 class="text-2xl font-bold hover:text-blue-400 transition">
+                    César Núñez Bayón
+                </h1>
+            </a>
+
+            <p class="text-slate-400 text-sm mt-2">
+                Robotics · Electronics · Mechatronics Engineer
+            </p>
+
+            <nav class="mt-10 space-y-3">
+
+                <a href="../index.html#about" class="block hover:text-blue-400">
+                    About Me
+                </a>
+
+                <!-- PROJECTS BUTTON -->
+                <button onclick="toggleProjects()"
+                    class="w-full text-left flex justify-between items-center hover:text-blue-400">
+                    <span>Projects</span>
+                    <span id="arrow">▾</span>
+                </button>
+
+                <!-- DROPDOWN -->
+                <div id="projects-menu" class="dropdown ml-4 mt-2 space-y-2 text-sm border-l border-slate-700 pl-4">
+
+                    <a href="gaita_electronica.html" class="block hover:text-blue-400">
+                        Electronic Bagpipe MIDI
+                    </a>
+
+                    <a href="FactoryIO_examples.html" class="block hover:text-blue-400">
+                        Solved Factory IO Examples
+                    </a>
+
+                    <a href="Arduino_robotic_arm.html" class="block hover:text-blue-400">
+                        Robotic Arm with Arduino
+                    </a>
+
+                    <a href="ros2_vision.html" class="block hover:text-blue-400">
+                        3D Vision with Orbbec Femto, Azure Kinect and ROS2
+                    </a>
+
+                    <a href="Proteus_project.html" class="block hover:text-blue-400">
+                        Proteus examples and simulations
+                    </a>
+
+                    <a href="wokwi_micropython.html" class="block text-blue-400 font-medium">
+                        MicroPython Projects
+                    </a>
+
+                    <a href="Kicad_project.html" class="block hover:text-blue-400">
+                        Kicad Project
+                    </a>
+
+                    <a href="Python_project.html" class="block hover:text-blue-400">
+                        Python Projects
+                    </a>
+
+                    <a href="Reinforcement_learning.html" class="block hover:text-blue-400">
+                        Reinforcement learning university project
+                    </a>
+
+                    <!--
+          <a href="project_template.html" class="block hover:text-blue-400">
+            Ejemplo de pagina de proyecto
+          </a>
+          -->
+
+                </div>
+
+                <a href="../index.html#education" class="block hover:text-blue-400 mt-6">
+                    Education
+                </a>
+
+                <a href="../index.html#contact" class="block hover:text-blue-400">
+                    Contact and Socials
+                </a>
+            </nav>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="ml-72 w-full">
+
+            <div class="px-10 py-16">
+                <div class="max-w-5xl mx-auto">
+
+                    <h1 class="text-5xl font-bold mt-6"> MicroPython Projects</h1>
+                    <p class="text-slate-300 mt-4">MicroPython · Embedded Systems · IoT</p>
+
+                    <!-- Descripción -->
+                    <div class="mt-10 bg-slate-800 p-6 rounded-xl">
+                        <p class="text-base text-slate-300">
+                            This is a collection of examples and projects developed using MicroPython. Firstly I
+                            simulated
+                            some very simple examples, to familiarize myself with microPython, on the Wokwi
+                            online simulation platform. The projects cover various topics in embedded systems and
+                            IoT, demonstrating the capabilities of MicroPython for rapid prototyping and
+                            development. There are a few simple examples, and a more complex project that involves
+                            using a real ESP32 programmed with MicroPython.
+                        </p>
+                    </div>
+
+                    <!-- Wokwi -->
+                    <div class="mt-6 bg-slate-800 p-6 rounded-xl">
+                        <h2 class="text-2xl font-semibold mb-4">Live Simulations</h2>
+
+                        <div id="wokwi-botones" class="flex gap-2 flex-wrap mb-4"></div>
+
+                        <iframe id="wokwi-frame" title="Wokwi simulation" loading="lazy"
+                            class="w-full h-[600px] rounded-xl border border-slate-700"></iframe>
+
+                        <a id="wokwi-link" target="_blank" rel="noopener"
+                            class="inline-block mt-3 text-sm text-blue-400">Open in Wokwi ↗</a>
+                    </div>
+
+                    <div class="mt-10 bg-slate-800 p-6 rounded-xl">
+                        <p class="text-base text-slate-300">
+                            The following project is a more complex example that involves using a real ESP32
+                            programmed with MicroPython. It demonstrates how to read data from a DHT11 sensor and
+                            control an LED based on the temperature and humidity readings. The project also includes
+                            a web interface to monitor the sensor data in real-time.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        function toggleProjects() {
+            const menu = document.getElementById("projects-menu");
+            const arrow = document.getElementById("arrow");
+            menu.classList.toggle("open");
+            arrow.textContent = menu.classList.contains("open") ? "▴" : "▾";
+        }
+
+        // Abrir el dropdown al cargar, ya que estamos en un proyecto
+        window.addEventListener('DOMContentLoaded', () => {
+            const menu = document.getElementById("projects-menu");
+            const arrow = document.getElementById("arrow");
+            menu.classList.add("open");
+            arrow.textContent = "▴";
+        });
+
+        // Proyectos de Wokwi: cambia los id y los nombres
+        const wokwiProyectos = [
+            { id: '479126170485764097', nombre: 'MPU6050 accelerometer and gyroscope' },
+            { id: '479127496332978177', nombre: 'HC SR04 Ultrasonic Sensor' },
+            { id: '479130543861817345', nombre: 'SSD1306 OLED display' },
+            { id: '479206964205223937', nombre: 'SH1107 OLED display' },
+            { id: '479223202837015553', nombre: 'LED strip' },
+            { id: '479223523836669953', nombre: '8x8 LED Matrix' },
+            { id: '479655700836345857', nombre: '4× 8x8 LED Matrix Array' },
+            { id: '479656404786599937', nombre: 'ESP32 Servo Control' }
+        ];
+
+        function mostrarWokwi(i) {
+            const url = `https://wokwi.com/projects/${wokwiProyectos[i].id}`;
+            document.getElementById('wokwi-frame').src = `${url}/embed`;
+            document.getElementById('wokwi-link').href = url;
+
+            [...document.getElementById('wokwi-botones').children].forEach((b, j) => {
+                b.classList.toggle('bg-blue-600', i === j);
+                b.classList.toggle('bg-slate-700', i !== j);
+            });
+        }
+
+        wokwiProyectos.forEach((p, i) => {
+            const b = document.createElement('button');
+            b.textContent = p.nombre;
+            b.className = 'px-3 py-1 rounded-lg text-sm transition';
+            b.onclick = () => mostrarWokwi(i);
+            document.getElementById('wokwi-botones').appendChild(b);
+        });
+
+        mostrarWokwi(0);
+
+        // Parallax: la imagen de fondo se desplaza proporcionalmente al scroll
+        // de la página, recorriendo su margen extra de arriba a abajo.
+        function updateParallax() {
+            const img = document.getElementById("bg-image");
+            if (!img) return;
+
+            const scrollTop = window.scrollY;
+            const extraHeight = img.offsetHeight - window.innerHeight;
+
+            const parallaxFactor = 0.1; // 0 = fondo fijo, 1 = misma velocidad que el scroll. Ajusta a tu gusto.
+
+            let translateY = -scrollTop * parallaxFactor;
+
+            // Evita que la imagen se quede sin recorrido antes de que acabe el scroll
+            translateY = Math.max(translateY, -extraHeight);
+
+            img.style.transform = `translateY(${translateY}px)`;
+        }
+
+        window.addEventListener("scroll", updateParallax);
+        window.addEventListener("resize", updateParallax);
+        updateParallax();
+    </script>
+
+</body>
+
+</html>
